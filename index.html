@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendas em gráficos</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Vendas em gráficos</h1>
+        <p class="subtitulo">Adicione suas vendas e veja os resultados em um gráfico.</p>
+
+        <div class="conteudo">
+            <section class="painel" aria-label="Dados das vendas">
+                <div class="campo">
+                    <label for="titulo">Título do gráfico</label>
+                    <input type="text" id="titulo" value="Vendas por mês">
+                </div>
+
+                <div class="campo">
+                    <label for="tipo">Tipo de gráfico</label>
+                    <select id="tipo">
+                        <option value="bar">Barras</option>
+                        <option value="line">Linhas</option>
+                        <option value="pie">Pizza</option>
+                        <option value="doughnut">Rosca</option>
+                    </select>
+                </div>
+
+                <label>Vendas (R$)</label>
+                <div id="lista-vendas"></div>
+
+                <div class="adicionar">
+                    <input type="text" id="novo-nome" placeholder="Mês ou produto" aria-label="Mês ou produto">
+                    <input type="number" id="novo-valor" step="any" placeholder="Valor (R$)" aria-label="Valor da venda">
+                    <button class="principal" id="adicionar">Adicionar</button>
+                </div>
+
+                <p class="erro" id="mensagem-erro" role="alert"></p>
+
+                <div class="acoes">
+                    <button id="limpar">Limpar tudo</button>
+                    <button id="baixar">Baixar imagem</button>
+                </div>
+            </section>
+
+            <section class="painel" aria-label="Resultado das vendas">
+                <div class="resumo" id="resumo"></div>
+                <div class="area-grafico">
+                    <canvas id="grafico"></canvas>
+                </div>
+                <p class="vazio" id="aviso-vazio" hidden>Adicione algumas vendas para ver o gráfico.</p>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
